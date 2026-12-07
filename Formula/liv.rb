@@ -7,9 +7,15 @@ class Liv < Formula
   sha256 "6d88cb2ab88fa52a98890fef2a1e08a9472bbc0477a4d0d6a54fc58a85a77bff"
   license "MIT"
 
-  depends_on "python-setuptools" => :build
-  depends_on "pillow"
-  depends_on "python@3.14"
+  depends_on "pkgconf" => :build
+  depends_on "jpeg-turbo"
+  depends_on "python@3.13"
+  depends_on "webp"
+
+  resource "pillow" do
+    url "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz"
+    sha256 "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510"
+  end
 
   resource "ruamel.yaml" do
     url "https://files.pythonhosted.org/packages/c7/3b/ebda527b56beb90cb7652cb1c7e4f91f48649fbcd8d2eb2fb6e77cd3329b/ruamel_yaml-0.19.1.tar.gz"
@@ -17,9 +23,7 @@ class Liv < Formula
   end
 
   def install
-    venv = virtualenv_create(libexec, "python3.14", system_site_packages: true)
-    venv.pip_install resources
-    venv.pip_install_and_link(buildpath, build_isolation: false)
+    virtualenv_install_with_resources
   end
 
   def caveats
