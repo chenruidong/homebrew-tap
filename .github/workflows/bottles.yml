@@ -1,0 +1,205 @@
+name: Build & Publish Homebrew Bottles
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Formula/*.rb"
+  workflow_dispatch:
+    inputs:
+      formula:
+        description: "Which formula to bottle"
+        type: choice
+        default: all
+        options:
+          - all
+          - liv
+          - ptr
+
+permissions:
+  contents: write
+
+concurrency:
+  group: homebrew-bottles
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    name: Detect formulae to bottle
+    runs-on: ubuntu-latest
+    outputs:
+      formulas: ${{ steps.list.outputs.formulas }}
+    steps:
+      - name: Checkout tap
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Determine formulae
+        id: list
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            CHOICE="${{ inputs.formula }}"
+            if [ "$CHOICE" = "all" ]; then
+              FORMULAS=$(ls Formula/*.rb | sed 's|Formula/||; s|\.rb$||' | jq -R -s -c 'split("\n") | map(select(length > 0))')
+            else
+              FORMULAS=$(jq -n -c --arg f "$CHOICE" '[$f]')
+            fi
+          else
+            MSG=$(git log -1 --pretty=%B)
+            if echo "$MSG" | grep -q '\[skip-bottles\]'; then
+              FORMULAS='[]'
+            else
+              CHANGED=$(git diff --name-only HEAD~1 HEAD -- 'Formula/*.rb' 2>/dev/null || true)
+              FORMULAS=$(printf '%s\n' "$CHANGED" | sed 's|Formula/||; s|\.rb$||' | jq -R -s -c 'split("\n") | map(select(length > 0))')
+            fi
+          fi
+          echo "Detected formulae: $FORMULAS"
+          echo "formulas=$FORMULAS" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Bottle (${{ matrix.os }})
+    needs: detect
+    if: needs.detect.outputs.formulas != '[]'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - macos-15
+          - macos-15-intel
+          - macos-26
+          - macos-26-intel
+    steps:
+      - name: Checkout tap
+        uses: actions/checkout@v4
+
+      - name: Link local tap into Homebrew
+        run: |
+          TAP_DIR="$(brew --repository)/Library/Taps/chenruidong/homebrew-tap"
+          rm -rf "$TAP_DIR"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+
+      - name: Build, test, and bottle formulae
+        env:
+          FORMULAS_JSON: ${{ needs.detect.outputs.formulas }}
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bottles"
+          cd "$RUNNER_TEMP/bottles"
+
+          for formula in $(echo "$FORMULAS_JSON" | jq -r '.[]'); do
+            echo "::group::Bottling $formula"
+            VERSION=$(brew info --json=v2 "chenruidong/tap/$formula" | jq -r '.formulae[0].versions.stable')
+            TAG="bottles-${formula}-${VERSION}"
+            ROOT_URL="https://github.com/${{ github.repository }}/releases/download/${TAG}"
+            echo "Formula: $formula | Version: $VERSION | Tag: $TAG"
+
+            brew install --build-bottle "chenruidong/tap/$formula"
+            brew test "chenruidong/tap/$formula"
+            brew bottle --json --no-rebuild --root-url="$ROOT_URL" "chenruidong/tap/$formula"
+            echo "::endgroup::"
+          done
+
+          ls -lh "$RUNNER_TEMP/bottles"
+
+      - name: Upload bottle artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bottles-${{ matrix.os }}
+          path: ${{ runner.temp }}/bottles/*
+          if-no-files-found: error
+
+  publish:
+    name: Publish bottles & update formulae
+    needs: [detect, build]
+    if: always() && needs.detect.outputs.formulas != '[]' && (needs.build.result == 'success' || needs.build.result == 'failure')
+    runs-on: macos-15
+    steps:
+      - name: Checkout tap
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download all bottle artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: bottles-*
+          path: ${{ runner.temp }}/bottles
+          merge-multiple: true
+
+      - name: Verify at least one bottle was produced
+        run: |
+          ls -lh "${{ runner.temp }}/bottles"
+          COUNT=$(find "${{ runner.temp }}/bottles" -name '*.bottle.json' | wc -l | tr -d ' ')
+          if [ "$COUNT" -eq 0 ]; then
+            echo "No bottle JSON files produced; aborting publish."
+            exit 1
+          fi
+
+      - name: Link local tap into Homebrew
+        run: |
+          TAP_DIR="$(brew --repository)/Library/Taps/chenruidong/homebrew-tap"
+          rm -rf "$TAP_DIR"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+
+      - name: Upload bottles to GitHub Releases & merge into formulae
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORMULAS_JSON: ${{ needs.detect.outputs.formulas }}
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          set -euo pipefail
+          cd "${{ runner.temp }}/bottles"
+
+          for formula in $(echo "$FORMULAS_JSON" | jq -r '.[]'); do
+            shopt -s nullglob
+            JSONS=(${formula}--*.bottle.json)
+            TARBALLS=(${formula}--*.bottle*.tar.gz)
+            if [ "${#JSONS[@]}" -eq 0 ]; then
+              echo "Skipping $formula (no bottle artifacts)"
+              continue
+            fi
+
+            ROOT_URL=$(jq -r 'to_entries[0].value.bottle.root_url' "${JSONS[0]}")
+            VERSION=$(jq -r 'to_entries[0].value.formula.pkg_version' "${JSONS[0]}")
+            TAG="${ROOT_URL##*/}"
+            echo "Publishing ${#TARBALLS[@]} bottle(s) for $formula $VERSION to release $TAG"
+
+            # Homebrew requests single-dash filenames (<name>-<version>.<tag>.bottle.tar.gz)
+            # from non-GHCR root_urls (Bottle::Filename#url_encode).
+            UPLOAD_DIR="${{ runner.temp }}/upload-${formula}"
+            mkdir -p "$UPLOAD_DIR"
+            UPLOAD_FILES=()
+            for f in "${TARBALLS[@]}"; do
+              SINGLE="${f/${formula}--/${formula}-}"
+              cp "$f" "$UPLOAD_DIR/$SINGLE"
+              UPLOAD_FILES+=("$UPLOAD_DIR/$SINGLE")
+            done
+
+            if ! gh release view "$TAG" -R "${{ github.repository }}" >/dev/null 2>&1; then
+              gh release create "$TAG" -R "${{ github.repository }}" \
+                --title "${formula} ${VERSION} bottles" \
+                --notes "Prebuilt Homebrew bottles for \`chenruidong/tap/${formula}\` ${VERSION}."
+            fi
+            gh release upload "$TAG" -R "${{ github.repository }}" "${UPLOAD_FILES[@]}" --clobber
+
+            brew bottle --merge --write --no-commit --no-all-checks "${JSONS[@]}"
+          done
+
+      - name: Commit updated bottle blocks to tap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet Formula/; then
+            echo "No formula changes to commit."
+            exit 0
+          fi
+          git add Formula/*.rb
+          git commit -m "Update Homebrew bottles [skip ci] [skip-bottles]"
+          git pull --rebase origin main
+          git push origin main
