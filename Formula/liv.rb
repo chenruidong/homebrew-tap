@@ -3,8 +3,8 @@ class Liv < Formula
 
   desc "Linked Interactive Visuals: interactive HTML presentations & browser editor"
   homepage "https://github.com/chenruidong/liv"
-  url "https://github.com/chenruidong/liv/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "6d88cb2ab88fa52a98890fef2a1e08a9472bbc0477a4d0d6a54fc58a85a77bff"
+  url "https://github.com/chenruidong/liv/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "c30c457153e46f2a827598f1a5aa1df16eaacea426a443d787dd9fac2829c315"
   license "MIT"
 
   depends_on "python-setuptools" => :build
