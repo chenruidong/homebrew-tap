@@ -8,8 +8,8 @@ class Ptr < Formula
 
   bottle do
     root_url "https://github.com/chenruidong/homebrew-tap/releases/download/bottles-ptr-0.1.0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "65e8a0041761ae0f10838806132744bd0807b7a91fd004bc3c6571357c8961cb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "47264395d7e26464b49ce0edd53a3c441cc11c4fc1b805573c6dc350af000590"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b323d65653f35ad37eb0ddc38bc0fa8c3f633b69dd7c096c49dcb5fc6abdef83"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5ccc7d87fddb4387b84170862bcb9f2c3d3c9644c7f8a05d199cb93cd5d13f7d"
   end
 
   depends_on "node"

@@ -9,8 +9,8 @@ class Liv < Formula
 
   bottle do
     root_url "https://github.com/chenruidong/homebrew-tap/releases/download/bottles-liv-0.2.0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "217f5736c7e3264ad73fea1eb56d5fcedf9e6b1743f1e5afb753ab241ba36c57"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2783863c3ccc66b9870b468f170738952c149f2ac36d87d4d4735d819daac5ed"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e046afd09644104a2ea10ce343cf2307fb141d5a3e3e94e39245750b39b817e3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a5b5aeed59e19021c31e06604cc965501606146f2e1e0e50a3a23f31e05dcb45"
   end
 
   depends_on "python-setuptools" => :build

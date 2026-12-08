@@ -116,12 +116,13 @@ jobs:
   publish:
     name: Publish bottles & update formulae
     needs: [detect, build]
-    if: always() && needs.detect.outputs.formulas != '[]' && (needs.build.result == 'success' || needs.build.result == 'failure')
+    if: "!cancelled() && needs.detect.outputs.formulas != '[]' && (needs.build.result == 'success' || needs.build.result == 'failure')"
     runs-on: macos-15
     steps:
       - name: Checkout tap
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - name: Download all bottle artifacts
