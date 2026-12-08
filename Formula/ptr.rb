@@ -6,6 +6,12 @@ class Ptr < Formula
   license "MIT"
   head "https://github.com/chenruidong/ptr.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/chenruidong/homebrew-tap/releases/download/bottles-ptr-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "65e8a0041761ae0f10838806132744bd0807b7a91fd004bc3c6571357c8961cb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "47264395d7e26464b49ce0edd53a3c441cc11c4fc1b805573c6dc350af000590"
+  end
+
   depends_on "node"
 
   def install
