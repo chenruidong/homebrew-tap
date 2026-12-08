@@ -2,7 +2,7 @@
 
 Homebrew tap for:
 - **[Liv](https://github.com/chenruidong/liv)** — **L**inked **I**nteractive **V**isuals (local-first HTML presentations & browser editor)
-- **[ptr](https://github.com/chenruidong/slides-remote)** — **P**hone **T**o **R**emote, pronounced *pointer* (optional smartphone laser pointer, notes controller & WebSocket relay for Liv and any HTML slide deck)
+- **[ptr](https://github.com/chenruidong/ptr)** — **P**hone **T**o **R**emote, pronounced *pointer* (optional smartphone laser pointer, notes controller & WebSocket relay for Liv and any HTML slide deck)
 
 ## Install
 

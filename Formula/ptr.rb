@@ -1,10 +1,10 @@
 class Ptr < Formula
   desc "Phone To Remote (pointer): smartphone laser pointer & relay for HTML slides"
-  homepage "https://github.com/chenruidong/slides-remote"
-  url "https://github.com/chenruidong/slides-remote/archive/refs/tags/v0.1.0.tar.gz"
+  homepage "https://github.com/chenruidong/ptr"
+  url "https://github.com/chenruidong/ptr/archive/refs/tags/v0.1.0.tar.gz"
   sha256 "PENDING_V0_1_0_RELEASE_SHA256"
   license "MIT"
-  head "https://github.com/chenruidong/slides-remote.git", branch: "main"
+  head "https://github.com/chenruidong/ptr.git", branch: "main"
 
   depends_on "node"
 
