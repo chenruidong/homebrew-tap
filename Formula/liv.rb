@@ -24,6 +24,9 @@ class Liv < Formula
     <<~EOS
       To register macOS Finder "Open With -> Liv" for .html presentations:
         liv install-app
+
+      Optional smartphone remote, laser pointer & relay (Phone To Remote):
+        brew install chenruidong/tap/ptr
     EOS
   end
 
