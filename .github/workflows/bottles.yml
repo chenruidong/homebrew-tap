@@ -68,9 +68,7 @@ jobs:
       matrix:
         os:
           - macos-15
-          - macos-15-intel
           - macos-26
-          - macos-26-intel
     steps:
       - name: Checkout tap
         uses: actions/checkout@v4
