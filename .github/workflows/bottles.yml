@@ -75,12 +75,14 @@ jobs:
       - name: Checkout tap
         uses: actions/checkout@v4
 
-      - name: Link local tap into Homebrew
+      - name: Update Homebrew & link local tap
         run: |
+          brew update
           TAP_DIR="$(brew --repository)/Library/Taps/chenruidong/homebrew-tap"
           rm -rf "$TAP_DIR"
           mkdir -p "$(dirname "$TAP_DIR")"
           ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+          brew trust chenruidong/tap 2>/dev/null || true
 
       - name: Build, test, and bottle formulae
         env:
@@ -146,6 +148,7 @@ jobs:
           rm -rf "$TAP_DIR"
           mkdir -p "$(dirname "$TAP_DIR")"
           ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+          brew trust chenruidong/tap 2>/dev/null || true
 
       - name: Upload bottles to GitHub Releases & merge into formulae
         env:
