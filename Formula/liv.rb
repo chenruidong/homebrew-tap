@@ -3,15 +3,9 @@ class Liv < Formula
 
   desc "Linked Interactive Visuals: interactive HTML presentations & browser editor"
   homepage "https://github.com/chenruidong/liv"
-  url "https://github.com/chenruidong/liv/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "c30c457153e46f2a827598f1a5aa1df16eaacea426a443d787dd9fac2829c315"
+  url "https://github.com/chenruidong/liv/archive/refs/tags/v0.2.1.tar.gz"
+  sha256 "09cb18e66e6c5147baf46d272178364bfa59823eb6574cee0415721433e056e8"
   license "MIT"
-
-  bottle do
-    root_url "https://github.com/chenruidong/homebrew-tap/releases/download/bottles-liv-0.2.0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e046afd09644104a2ea10ce343cf2307fb141d5a3e3e94e39245750b39b817e3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a5b5aeed59e19021c31e06604cc965501606146f2e1e0e50a3a23f31e05dcb45"
-  end
 
   depends_on "python-setuptools" => :build
   depends_on "pillow"
