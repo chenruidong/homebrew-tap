@@ -26,17 +26,35 @@ class LivBeta < Formula
       "Apple Silicon Mac (or HOMEBREW_LIV_ALLOW_INTEL=1)"
     end
 
-    def message
-      <<~EOS
-        Warning: You are on an Intel Mac.
-        Homebrew on Intel macOS has known issues that can be solved, but are annoying.
-        The preferred way to install liv is via uv or pip:
-          uv tool install liv-slides
-          # or: pip install liv-slides
+    def uv_installed?
+      return true if which("uv")
 
-        To proceed with Homebrew anyway:
-          HOMEBREW_LIV_ALLOW_INTEL=1 brew install chenruidong/tap/liv-beta
-      EOS
+      [
+        Pathname.new(Dir.home)/".local/bin/uv",
+        Pathname.new(Dir.home)/".cargo/bin/uv",
+        HOMEBREW_PREFIX/"bin/uv",
+      ].any?(&:executable?)
+    end
+
+    def message
+      lines = [
+        "Warning: You are on an Intel Mac.",
+        "Homebrew on Intel macOS has known issues that can be solved, but are annoying.",
+        "The preferred way to install liv is via uv or pip:",
+      ]
+      unless uv_installed?
+        lines << "  # Verify uv is installed (installs uv if missing):"
+        lines << "  command -v uv >/dev/null || " \
+                 '{ curl -LsSf https://astral.sh/uv/install.sh | sh && export PATH="$HOME/.local/bin:$PATH"; }'
+      end
+      lines += [
+        "  uv tool install liv-slides",
+        "  # or: pip install liv-slides",
+        "",
+        "To proceed with Homebrew anyway:",
+        "  HOMEBREW_LIV_ALLOW_INTEL=1 brew install chenruidong/tap/liv-beta",
+      ]
+      "#{lines.join("\n")}\n"
     end
   end
 
