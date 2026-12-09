@@ -15,11 +15,37 @@ class LivBeta < Formula
     sha256 cellar: :any_skip_relocation, arm64_sequoia: "2f99a91af70cc0f76ac8d1e93e9e9a7a6e4273a9c7981de15348fb5108229f09"
   end
 
-  conflicts_with "liv", because: "both install the liv binary"
+  class SupportedMacRequirement < Requirement
+    fatal true
+
+    satisfy(build_env: false) do
+      !OS.mac? || !Hardware::CPU.intel? || ENV["HOMEBREW_LIV_ALLOW_INTEL"] == "1"
+    end
+
+    def display_s
+      "Apple Silicon Mac (or HOMEBREW_LIV_ALLOW_INTEL=1)"
+    end
+
+    def message
+      <<~EOS
+        Warning: You are on an Intel Mac.
+        Homebrew on Intel macOS has known issues that can be solved, but are annoying.
+        The preferred way to install liv is via uv or pip:
+          uv tool install liv-slides
+          # or: pip install liv-slides
+
+        To proceed with Homebrew anyway:
+          HOMEBREW_LIV_ALLOW_INTEL=1 brew install chenruidong/tap/liv-beta
+      EOS
+    end
+  end
 
   depends_on "python-setuptools" => :build
   depends_on "pillow"
   depends_on "python@3.15"
+  depends_on SupportedMacRequirement
+
+  conflicts_with "liv", because: "both install the liv binary"
 
   resource "ruamel-yaml" do
     url "https://files.pythonhosted.org/packages/c7/3b/ebda527b56beb90cb7652cb1c7e4f91f48649fbcd8d2eb2fb6e77cd3329b/ruamel_yaml-0.19.1.tar.gz"
