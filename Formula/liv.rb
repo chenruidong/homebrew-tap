@@ -7,6 +7,12 @@ class Liv < Formula
   sha256 "fc2b7425cee532ffde16de818450b1bdee77832e4a3f8cfb99714625672ac8a6"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/chenruidong/homebrew-tap/releases/download/bottles-liv-0.3.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "acefb9e04606bf5de49578cc4db450ea81ae91a62a333f533e96b390b58c5a71"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d17ac2025d1f8ba1fc740f8198600ae20f2fce81924df7ddcacbd709690b1feb"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "pillow"
   depends_on "python@3.15"
