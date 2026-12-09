@@ -1,0 +1,48 @@
+class LivBeta < Formula
+  include Language::Python::Virtualenv
+
+  desc "Linked Interactive Visuals (beta/dev): interactive HTML presentations & browser editor"
+  homepage "https://github.com/chenruidong/liv"
+  url "https://github.com/chenruidong/liv/archive/refs/tags/beta-0.4.0b1.tar.gz"
+  version "0.4.0b1"
+  sha256 "3e446cb07930996d3b6f65ff0ed1b48bd00270bf7b089a4a85424ad3bc52fe04"
+  license "MIT"
+  head "https://github.com/chenruidong/liv.git", branch: "beta"
+
+  conflicts_with "liv", because: "both install the liv binary"
+
+  depends_on "python-setuptools" => :build
+  depends_on "pillow"
+  depends_on "python@3.15"
+
+  resource "ruamel-yaml" do
+    url "https://files.pythonhosted.org/packages/c7/3b/ebda527b56beb90cb7652cb1c7e4f91f48649fbcd8d2eb2fb6e77cd3329b/ruamel_yaml-0.19.1.tar.gz"
+    sha256 "53eb66cd27849eff968ebf8f0bf61f46cdac2da1d1f3576dd4ccee9b25c31993"
+  end
+
+  def install
+    virtualenv_install_with_resources
+  end
+
+  def caveats
+    <<~EOS
+      This is the beta/dev build of liv. To switch back to stable:
+        brew uninstall liv-beta && brew install chenruidong/tap/liv
+
+      To register macOS Finder "Open With -> Liv" for .html presentations:
+        liv install-app
+
+      Optional smartphone remote, laser pointer & relay (Phone To Remote):
+        brew install chenruidong/tap/ptr
+    EOS
+  end
+
+  test do
+    assert_match "Liv is vivid", shell_output("#{bin}/liv --version")
+    assert_equal "Liv is vivid", shell_output("#{bin}/liv vivid").strip
+    system bin/"liv", "new", testpath/"demo.html", "--title", "Homebrew Smoke"
+    assert_path_exists testpath/"demo.html"
+    assert_match 'data-liv="2"', (testpath/"demo.html").read
+    system bin/"liv", "check", testpath/"demo.html"
+  end
+end
