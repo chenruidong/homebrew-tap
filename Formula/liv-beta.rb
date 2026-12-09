@@ -9,6 +9,12 @@ class LivBeta < Formula
   license "MIT"
   head "https://github.com/chenruidong/liv.git", branch: "beta"
 
+  bottle do
+    root_url "https://github.com/chenruidong/homebrew-tap/releases/download/bottles-liv-beta-0.4.0b1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "949005de9516a52e1c598656b921ef96a078809691cfec5a11fe600be2a2d1bd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2f99a91af70cc0f76ac8d1e93e9e9a7a6e4273a9c7981de15348fb5108229f09"
+  end
+
   conflicts_with "liv", because: "both install the liv binary"
 
   depends_on "python-setuptools" => :build
