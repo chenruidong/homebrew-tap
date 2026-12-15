@@ -3,6 +3,7 @@
 Homebrew tap for:
 - **[Liv](https://github.com/chenruidong/liv)** — **L**inked **I**nteractive **V**isuals (local-first HTML presentations & browser editor)
 - **[ptr](https://github.com/chenruidong/ptr)** — **P**hone **T**o **R**emote, pronounced *pointer* (optional smartphone laser pointer, notes controller & WebSocket relay for Liv and any HTML slide deck)
+- **[Two Of Coins Studio](https://github.com/chenruidong/two-of-coins-studio)** — local macOS podcast editor with bilingual Whisper transcription (Apple silicon, macOS 14+)
 
 ## Install
 
@@ -20,4 +21,10 @@ ptr --version
 ptr init --backup https://slides-remote.<you>.workers.dev
 ptr deploy --secret
 ptr setup
+```
+
+Two Of Coins Studio (macOS app cask):
+
+```bash
+brew install --cask --no-quarantine chenruidong/tap/two-of-coins-studio
 ```
