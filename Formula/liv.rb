@@ -7,6 +7,12 @@ class Liv < Formula
   sha256 "4658d170923c01fc419c2ab7b31aafab4c24662db687f81ed5a6ac2792ba5dc6"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/chenruidong/homebrew-tap/releases/download/bottles-liv-0.4.4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5bf346a29ca39536e4ba5c9df653d2382088fcdf99a73255574f52a94bb21b5c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4b5055de1fe10dddf5096ac7beb0a28e560db28f0a36b8deddf79b9fa1722803"
+  end
+
 
   class SupportedMacRequirement < Requirement
     fatal true
