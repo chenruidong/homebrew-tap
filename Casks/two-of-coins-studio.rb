@@ -17,17 +17,21 @@ cask "two-of-coins-studio" do
 
   app "Two Of Coins Studio.app"
 
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/Two Of Coins Studio.app"],
+        must_succeed: false
+  end
+
   zap trash: [
     "~/Library/Application Support/Podcast Studio",
     "~/Library/Preferences/com.twoofcoins.studio.plist",
   ]
 
   caveats <<~EOS
-    Two Of Coins Studio is ad-hoc signed and not Apple-notarized.
-    If macOS blocks the first launch, allow it in:
-      System Settings → Privacy & Security → Open Anyway
-    Or clear the quarantine attribute once after installing:
-      xattr -dr com.apple.quarantine "/Applications/Two Of Coins Studio.app"
+    Two Of Coins Studio is a personal project and is not Apple-notarized.
+    This cask removes the macOS quarantine attribute after install/upgrade
+    so the app can launch without manually approving it in System Settings.
 
     Speech models are downloaded inside the app and preserved across upgrades.
   EOS
