@@ -26,8 +26,8 @@ cask "two-of-coins-studio" do
     Two Of Coins Studio is ad-hoc signed and not Apple-notarized.
     If macOS blocks the first launch, allow it in:
       System Settings → Privacy & Security → Open Anyway
-    Or install with:
-      brew install --cask --no-quarantine chenruidong/tap/two-of-coins-studio
+    Or clear the quarantine attribute once after installing:
+      xattr -dr com.apple.quarantine "/Applications/Two Of Coins Studio.app"
 
     Speech models are downloaded inside the app and preserved across upgrades.
   EOS

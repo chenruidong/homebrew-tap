@@ -26,5 +26,7 @@ ptr setup
 Two Of Coins Studio (macOS app cask):
 
 ```bash
-brew install --cask --no-quarantine chenruidong/tap/two-of-coins-studio
+brew tap chenruidong/tap
+brew trust chenruidong/tap
+brew install --cask chenruidong/tap/two-of-coins-studio
 ```
