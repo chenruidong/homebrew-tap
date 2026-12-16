@@ -26,9 +26,5 @@ ptr setup
 Two Of Coins Studio (macOS app cask):
 
 ```bash
-brew tap chenruidong/tap
-brew trust chenruidong/tap
 brew install --cask chenruidong/tap/two-of-coins-studio
 ```
-
-> Note: Two Of Coins Studio is a personal project, so Apple notarization is not performed; the cask clears `com.apple.quarantine` in `postflight_steps` after install/upgrade.
