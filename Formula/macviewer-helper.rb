@@ -6,6 +6,12 @@ class MacviewerHelper < Formula
   license "MIT"
   head "https://github.com/chenruidong/ios-tools.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/chenruidong/homebrew-tap/releases/download/bottles-macviewer-helper-1.4.0"
+    sha256 arm64_tahoe:   "e29bb05886ef462f9d7f17bf2053ee181a448a1e3814d4d5969a8d3b8baca3f6"
+    sha256 arm64_sequoia: "0eed45d1729f63e3038078e2f8fc4a9af44c863bab8c954a952da17067a2f79d"
+  end
+
   depends_on :macos
   depends_on xcode: ["15.0", :build]
 
