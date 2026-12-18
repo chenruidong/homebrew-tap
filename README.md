@@ -4,6 +4,7 @@ Homebrew tap for:
 - **[Liv](https://github.com/chenruidong/liv)** — **L**inked **I**nteractive **V**isuals (local-first HTML presentations & browser editor)
 - **[ptr](https://github.com/chenruidong/ptr)** — **P**hone **T**o **R**emote, pronounced *pointer* (optional smartphone laser pointer, notes controller & WebSocket relay for Liv and any HTML slide deck)
 - **[Two Of Coins Studio](https://github.com/chenruidong/two-of-coins-studio)** — local macOS podcast editor with bilingual Whisper transcription (Apple silicon, macOS 14+)
+- **[MacViewer Helper](https://github.com/chenruidong/ios-tools)** — lightweight macOS companion for MacViewer iOS (window focus, live Accessibility text reader, and direct Tailnet PTY terminal)
 
 ## Install
 
@@ -29,4 +30,11 @@ Two Of Coins Studio (macOS app cask):
 brew tap chenruidong/tap
 brew trust chenruidong/tap
 brew install --cask chenruidong/tap/two-of-coins-studio
+```
+
+MacViewer Helper (companion for MacViewer iOS):
+
+```bash
+brew install chenruidong/tap/macviewer-helper
+macviewer-helper
 ```
