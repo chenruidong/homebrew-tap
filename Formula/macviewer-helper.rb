@@ -1,8 +1,9 @@
 class MacviewerHelper < Formula
   desc "Lightweight macOS helper for MacViewer iOS (window focus, live text, direct PTY)"
   homepage "https://github.com/chenruidong/ios-tools"
-  url "https://github.com/chenruidong/ios-tools/archive/refs/tags/v1.4.2.tar.gz"
-  sha256 "8093e58939b591cfd771e394a8b59e9859030d1da539c6314eda170b563f2ff6"
+  url "https://github.com/chenruidong/ios-tools/archive/refs/tags/macviewer-v1.4.2.tar.gz"
+  version "1.4.2"
+  sha256 "1f60ea1a553d9dc56186320e3b27e16e5d4967bd1c04a9d0c36f90de5fddbf59"
   license "MIT"
   head "https://github.com/chenruidong/ios-tools.git", branch: "main"
 
