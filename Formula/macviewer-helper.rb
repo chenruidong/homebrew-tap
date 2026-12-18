@@ -1,16 +1,10 @@
 class MacviewerHelper < Formula
   desc "Lightweight macOS helper for MacViewer iOS (window focus, live text, direct PTY)"
   homepage "https://github.com/chenruidong/ios-tools"
-  url "https://github.com/chenruidong/ios-tools/archive/refs/tags/v1.4.0.tar.gz"
-  sha256 "e2d09cf6f021c564bf46097dcfd887c64763fdd80c5267ef7d18f9e1efdaba12"
+  url "https://github.com/chenruidong/ios-tools/archive/refs/tags/v1.4.1.tar.gz"
+  sha256 "8a6eea5f7fe05ef4307ad7bb66fa20c75be0e385a49d5de8ef8dd2ad3c6b7160"
   license "MIT"
   head "https://github.com/chenruidong/ios-tools.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/chenruidong/homebrew-tap/releases/download/bottles-macviewer-helper-1.4.0"
-    sha256 arm64_tahoe:   "e29bb05886ef462f9d7f17bf2053ee181a448a1e3814d4d5969a8d3b8baca3f6"
-    sha256 arm64_sequoia: "0eed45d1729f63e3038078e2f8fc4a9af44c863bab8c954a952da17067a2f79d"
-  end
 
   depends_on :macos
   depends_on xcode: ["15.0", :build]
