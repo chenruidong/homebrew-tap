@@ -12,7 +12,7 @@ cask "notepad" do
     regex(%r{href=.*?/tag/notepad-v(\d+(?:\.\d+)+)["']}i)
   end
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Notepad.app"
 
