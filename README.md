@@ -5,6 +5,7 @@ Homebrew tap for:
 - **[ptr](https://github.com/chenruidong/ptr)** — **P**hone **T**o **R**emote, pronounced *pointer* (optional smartphone laser pointer, notes controller & WebSocket relay for Liv and any HTML slide deck)
 - **[Two Of Coins Studio](https://github.com/chenruidong/two-of-coins-studio)** — local macOS podcast editor with bilingual Whisper transcription (Apple silicon, macOS 14+)
 - **[MacViewer Helper](https://github.com/chenruidong/ios-tools)** — lightweight macOS companion for MacViewer iOS (window focus, live Accessibility text reader, and direct Tailnet PTY terminal)
+- **[Notepad](https://github.com/chenruidong/ios-tools/tree/main/notepad)** — instant local-first macOS scratchpad with CloudKit iCloud sync across Mac, iPhone, and iPad (universal, macOS 14+)
 
 ## Install
 
@@ -37,4 +38,10 @@ MacViewer Helper (companion for MacViewer iOS):
 ```bash
 brew install chenruidong/tap/macviewer-helper
 macviewer-helper
+```
+
+Notepad (macOS app cask):
+
+```bash
+brew install --cask chenruidong/tap/notepad
 ```
