@@ -6,6 +6,7 @@ Homebrew tap for:
 - **[Two Of Coins Studio](https://github.com/chenruidong/two-of-coins-studio)** — local macOS podcast editor with bilingual Whisper transcription (Apple silicon, macOS 14+)
 - **[MacViewer Helper](https://github.com/chenruidong/ios-tools)** — lightweight macOS companion for MacViewer iOS (window focus, live Accessibility text reader, and direct Tailnet PTY terminal)
 - **[Notepad](https://github.com/chenruidong/ios-tools/tree/main/notepad)** — instant local-first macOS scratchpad with CloudKit iCloud sync across Mac, iPhone, and iPad (universal, macOS 14+)
+- **[Phantastic](https://github.com/chenruidong/phantastic-reader)** — book reader for people with aphantasia that draws what the words describe (universal, macOS 15+)
 
 ## Install
 
@@ -44,4 +45,10 @@ Notepad (macOS app cask):
 
 ```bash
 brew install --cask chenruidong/tap/notepad
+```
+
+Phantastic (macOS app cask):
+
+```bash
+brew install --cask chenruidong/tap/phantastic
 ```
