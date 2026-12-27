@@ -1,6 +1,6 @@
 cask "notepad" do
-  version "1.5.0"
-  sha256 "0b2501cae95abff28bf587a301c013a287566fc771f11dfc260c5cd67663843e"
+  version "1.5.1"
+  sha256 "9cef621e2084239fd57ecd72168e59b948f0c104b5fb27d2fe3646c2d9b084f5"
 
   url "https://github.com/chenruidong/ios-tools/releases/download/notepad-v#{version}/Notepad-#{version}.dmg"
   name "Notepad"
