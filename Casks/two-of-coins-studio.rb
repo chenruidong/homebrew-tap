@@ -1,6 +1,6 @@
 cask "two-of-coins-studio" do
-  version "3.8.9"
-  sha256 "b23d39c1478227d8fb64102a696241f24ab5e966efa97d76af05c1e38fe16f56"
+  version "4.1.0"
+  sha256 "735ca560827a250807b2c891f75146e2dc0b359f902262a2de627780d7ef7512"
 
   url "https://github.com/chenruidong/two-of-coins-studio/releases/download/v#{version}/Two-Of-Coins-Studio-#{version}-arm64.dmg"
   name "Two Of Coins Studio"
